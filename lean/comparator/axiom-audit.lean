@@ -9,7 +9,7 @@ of {propext, Classical.choice, Quot.sound}. The comparator enforces
 `permitted_axioms` itself; this file shows the closures to a reviewer and to
 `check-conformance.sh`.
 
-Run from the `lean/` directory: lake env lean comparator/classical/axiom-audit.lean
+Run from the `lean/` directory: lake env lean comparator/axiom-audit.lean
 -/
 
 #print axioms ClassicalSchurClaims.erL_four

@@ -16,9 +16,10 @@ of `ClassicalChallenge`, with the same names in the namespace
 
 The definitions below are the definitions of `ClassicalChallenge`, word for
 word (the comparator checks that they are the same constants). Each is also a
-copy of the `ClassicalSchur` definition of the same name, so each proof below
-is the library theorem of the same name: the kernel unfolds the definitions
-of the two namespaces to the same terms.
+copy of the `ClassicalSchur` definition of the same name. For the bound
+on `erL 5`, we combine the lower projection of `erL_five_bounds` with
+`erL_five_le_61` from `TriangleRamseyFour62.lean`. The other proofs
+apply the library theorems of the same names.
 
 Library theorems (all in the `ClassicalSchur` library): `erL_four` and
 `erL_five_bounds` (`Values.lean`), `le_erL_of_groupPartition` and
@@ -82,7 +83,8 @@ def liftSeq (m₁ m₂ M : ℕ) : List ℕ :=
 
 theorem erL_four : erL 4 = 16 := ClassicalSchur.erL_four
 
-theorem erL_five_bounds : 49 ≤ erL 5 ∧ erL 5 ≤ 65 := ClassicalSchur.erL_five_bounds
+theorem erL_five_bounds : 49 ≤ erL 5 ∧ erL 5 ≤ 61 :=
+  ClassicalSchur.erL_five_bounds_61
 
 theorem le_erL_of_groupPartition {n m₁ m₂ : ℕ} (hn : 3 ≤ n) (hm₁ : 0 < m₁) (hm₂ : 0 < m₂)
     (C : Fin (n - 1) → Set (ZMod m₁ × ZMod m₂)) (hC : ∀ i, GroupSumFree (C i))

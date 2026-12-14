@@ -40,17 +40,32 @@ The library `ClassicalSchur` (Lean 4, Mathlib) proves:
 | Lean theorem | Statement |
 |---|---|
 | `ClassicalSchur.erL_four` | L(4) = 16 |
-| `ClassicalSchur.erL_five_bounds` | 49 ≤ L(5) ≤ 65 |
+| `ClassicalSchur.erL_five_bounds` (lower projection) | 49 ≤ L(5) |
+| `ClassicalSchur.triangleRamsey_four_62` | R₄(3) ≤ 62 |
+| `ClassicalSchur.erL_five_le_61` | L(5) ≤ 61 |
+| [`ClassicalSchur.erL_five_bounds_61`](lean/ClassicalSchur.lean) | 49 ≤ L(5) ≤ 61 |
 | `ClassicalSchur.lift_lemma` | the lift (Lemma 4.1 of the paper) |
 | `ClassicalSchur.le_erL_of_groupPartition` | L(n) ≥ m₁m₂ from a group partition (Corollary 4.2) |
 | `ClassicalSchur.le_sdeg_blockSums` | Theorem 4.1 of Eliahou–Revuelta, with a pigeonhole bound for R_k(3) |
 | `ClassicalSchur.erL_le` | the upper bound of their Proposition 5.3, with the same bound |
 
-The Lean upper bound for L(5) is 65, not 61: the formalization uses the
-pigeonhole bound R₄(3) ≤ 66 and not the bound R₄(3) ≤ 62 of Fettes, Kramer
-and Radziszowski (2004). The finite checks use the Lean kernel (`decide`),
-with no native code. The only axioms are `propext`, `Classical.choice` and
-`Quot.sound`.
+The December revision proves both bounds of Theorem 1.2 in Lean. The
+[Ramsey proof](lean/ClassicalSchur/TriangleRamseyFour62.lean) follows
+Fettes, Kramer and Radziszowski (2004). Lean derives an exhaustive list
+of 4,148 models and checks every refutation tree in the kernel. No external
+SAT or LRAT files are required. The only axioms used are `propext`,
+`Classical.choice` and `Quot.sound`.
+
+To check the finite computation, start with [the model enumeration](lean/ClassicalSchur/TriangleRamseyFour62/OrbitTables.lean)
+and [the verifier](lean/ClassicalSchur/TriangleRamseyFour62/Checker.lean).
+The generator named in the file headers produced the tables and trees in
+the research project. The repository includes its complete Lean output.
+The build checks that the listed models exhaust the enumeration and that
+each tree refutes the corresponding model. It does not run the generator.
+
+The September theorem `ClassicalSchur.erL_five_bounds` still gives the
+pigeonhole upper bound of 65. The [comparator statement](lean/comparator/ClassicalSolution.lean)
+combines its lower bound with `erL_five_le_61` to give 49 ≤ L(5) ≤ 61.
 
 Build (Lean v4.35.0-rc3, Mathlib as pinned in `lean/lake-manifest.json`):
 
@@ -60,11 +75,11 @@ lake exe cache get
 lake build
 ```
 
-The six theorems are also checked with `lake comparator`, the comparator
+The six headline statements are configured for `lake comparator`, the comparator
 that the Lean toolchain bundles, against a statement file that imports only
 Mathlib; see [lean/comparator/README.md](lean/comparator/README.md). The
 workflow [.github/workflows/comparator.yml](.github/workflows/comparator.yml)
-runs this check on each push that changes `lean/`, `scripts/` or the
+is configured to run this check on each push that changes `lean/`, `scripts/` or the
 workflow, on each pull request, and when it is started by hand.
 
 ## Computer checks
@@ -74,11 +89,13 @@ standard library. The SAT checks use CaDiCaL and drat-trim.
 
 ## Provenance
 
-The sequence W, the lift, the proofs, the programs and the Lean
+The sequence W, the lift, the original proofs, the programs and the September Lean
 formalization were produced with the AI system Claude (Anthropic; model
 Claude Opus 5.5) under the direction of Adam McKenna, on 25 and 26
 September 2026. Independent Claude agents audited the proofs and the
-computations with their own code. See "Acknowledgements and use of AI
+computations with their own code. Gemini and Claude assisted with the December
+Ramsey formalization. Codex assisted with the paper revision and the port to
+Lean modules. See "Acknowledgements and use of AI
 tools" in the paper.
 
 ## How to cite
@@ -87,8 +104,7 @@ A. McKenna, *The Schur degree of block sums: L(4) = 16 and L(5) ≥ 49*,
 2026. Zenodo, doi:[10.5281/zenodo.22987189](https://doi.org/10.5281/zenodo.22987189).
 
 This DOI covers all versions. Version DOIs: 1.0.1,
-[10.5281/zenodo.22987688](https://doi.org/10.5281/zenodo.22987688) (the
-paper gives its DOI); 1.0.0,
+[10.5281/zenodo.22987688](https://doi.org/10.5281/zenodo.22987688) (September 2026, before the new Ramsey proof) and 1.0.0,
 [10.5281/zenodo.22987190](https://doi.org/10.5281/zenodo.22987190).
 See also [CITATION.cff](CITATION.cff).
 

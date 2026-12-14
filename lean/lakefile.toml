@@ -7,7 +7,7 @@ scope = "leanprover-community"
 rev = "c55e6e786f49471c72fbddbec5415808896aec1e"
 
 # The library: definitions of Eliahou and Revuelta, L(4) = 16,
-# 49 ≤ L(5) ≤ 65, the lift lemma and its corollary.
+# 49 ≤ L(5) ≤ 61, the lift lemma and its corollary.
 [[lean_lib]]
 name = "ClassicalSchur"
 

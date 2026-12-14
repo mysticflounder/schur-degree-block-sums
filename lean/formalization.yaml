@@ -12,20 +12,17 @@ project:
     integers, proved S(n−1) + 1 ≤ L(n) ≤ R_{n−1}(3) − 1 and S(n) ≤ n·L(n),
     and conjectured L(n) = S(n−1) + 1 (their Conjecture 5.6), that is,
     L(4) = 14 and L(5) = 45. The formalization proves L(4) = 16 (erL_four),
-    49 ≤ L(5) ≤ 65 (erL_five_bounds), the lift that turns a cover of the
+    49 ≤ L(5) ≤ 61 (erL_five_bounds.1 and erL_five_le_61), the lift that turns a cover of the
     nonzero elements of ZMod m₁ × ZMod m₂ by q sets that are sumfree in the
     group into a sequence whose block sums have Schur degree at most q
     (lift_lemma), its corollary m₁m₂ ≤ L(n) (le_erL_of_groupPartition), and
     Theorem 4.1 and the upper bound of Proposition 5.3 of Eliahou and
     Revuelta, with the pigeonhole bound ramseyBound k in place of R_k(3)
     (le_sdeg_blockSums, erL_le). So Conjecture 5.6 is false for n = 4 and
-    n = 5. The Lean upper bound for L(5) is 65, not the bound 61 of the
-    paper: the formalization uses the pigeonhole bound R₄(3) ≤ 66 and not
-    the bound R₄(3) ≤ 62 of Fettes, Kramer and Radziszowski. The finite
-    checks use the Lean kernel (decide), with no native code. The sequence
-    W, the lift, the proofs, the programs and the Lean formalization were
-    produced with the AI system Claude (Anthropic; model Claude Opus 5.5)
-    under the direction of the author.
+    n = 5. The proof of the upper bound uses a Lean verification of
+    R₄(3) ≤ 62 after Fettes, Kramer and Radziszowski. The kernel checks
+    all 4,148 refutations without native code or external SAT certificates.
+    See the paper for the contributions of AI tools.
   authors:
     - "Adam McKenna"
   responsible_maintainers:
@@ -49,9 +46,8 @@ sources:
       and Corollary 4.2 of this paper. These four results are new results of
       the paper, and the paper is their first presentation. The paper and
       the Lean formalization were written together: both are in the first
-      commit (21df780) of this repository. The upper bound L(5) ≤ 61 of
-      Theorem 1.2 is not formalized; erL_five_bounds has the upper bound 65
-      from the adapted Proposition 5.3 of Eliahou and Revuelta (next entry).
+      commit (21df780) of this repository. In the December revision
+      erL_five_le_61 proves the upper bound of Theorem 1.2.
       Section 7 of the paper describes the formalization. Its Section 8
       records the literature check: no work after Eliahou and Revuelta
       (2021) on L(n) or on their Conjectures 5.6 to 5.8 was found, and the
@@ -69,10 +65,9 @@ sources:
       |A| ≥ R_q(3) − 1, then the set of block sums of A has Schur degree at
       least q + 1) and the upper bound L(n) ≤ R_{n−1}(3) − 1 of their
       Proposition 5.3, with the pigeonhole bound ramseyBound k ≥ R_k(3) in
-      place of R_k(3). So the Lean statements are weaker than theirs. The
-      upper bounds L(4) ≤ 16 and L(5) ≤ 65 in erL_four and erL_five_bounds
-      come from these adapted results (ramseyBound 3 = 17, ramseyBound 4 =
-      66). The paper is also the source of the definitions (sumfree sets,
+      place of R_k(3). This gives L(4) ≤ 16 because ramseyBound 3 = 17.
+      For L(5) ≤ 61, erL_five_le_61 uses the sharper Ramsey result below.
+      The paper is also the source of the definitions (sumfree sets,
       covers by sumfree sets, the Schur degree, block sums and L(n)) and of
       Conjecture 5.6, which the repository paper refutes at n = 4 and
       n = 5.
@@ -96,11 +91,12 @@ sources:
   - title: "An upper bound of 62 on the classical Ramsey number R(3,3,3,3)"
     authors: ["S. E. Fettes", "R. L. Kramer", "S. P. Radziszowski"]
     type: paper
-    relationship: background
+    relationship: formalizes
     note: >-
-      Ars Combin. 72 (2004) 41–63. With the bound of Eliahou and Revuelta,
-      R_4(3) ≤ 62 gives L(5) ≤ 61 in the paper. The formalization does not
-      use it; its upper bound for L(5) is 65.
+      Ars Combin. 72 (2004) 41–63. The theorem triangleRamsey_four_62
+      proves R₄(3) ≤ 62 by a kernel-checked enumeration and refutation
+      of neighbourhood models. The proof follows the authors' reduction
+      and derives the cases independently of their tables.
   - title: "A problem of Schur and its generalizations"
     authors: ["H. L. Abbott", "D. Hanson"]
     id: "https://doi.org/10.4064/aa-20-2-175-187"
@@ -132,13 +128,14 @@ related_formalizations: []
 
 status:
   scope: >-
-    Six theorems are compared (lean/comparator/config.json): erL_four
-    (L(4) = 16), erL_five_bounds (49 ≤ L(5) ≤ 65), lift_lemma (Lemma 4.1 of
+    Six theorems are configured for comparison (lean/comparator/config.json): erL_four
+    (L(4) = 16), erL_five_bounds (49 ≤ L(5) ≤ 61), lift_lemma (Lemma 4.1 of
     the paper), le_erL_of_groupPartition (Corollary 4.2), le_sdeg_blockSums
     (Theorem 4.1 of Eliahou and Revuelta, with ramseyBound k in place of
     R_k(3)) and erL_le (the upper bound of their Proposition 5.3, with the
-    same bound). The bound L(5) ≤ 61 of the paper is not formalized. The
-    remarks and the computer checks of the paper are not formalized.
+    same bound). The comparison statement for L(5) combines the lower
+    projection of the original erL_five_bounds with erL_five_le_61.
+    The additional searches in Sections 3, 5 and 6 are outside the proof.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -162,10 +159,16 @@ automation:
       framework: "GPT (OpenAI)"
       tool_setup: >-
         A GPT model (OpenAI), consulted by the author, pointed out that the
-        formal upper bound for L(5) is weaker than the bound of Theorem 1.2
+        original formal upper bound for L(5) was weaker than the bound of Theorem 1.2
         of the paper. Commit 9a42366 (the exhaustive search, the DRAT
         certificates and Remark 4 of Section 4) answers an adversarial
         review by GPT of commit 89ec343.
+    - method: other
+      framework: "Gemini, Claude and Codex"
+      tool_setup: >-
+        Gemini and Claude assisted with the December Ramsey proof and
+        the split certificate checks. Codex assisted with the paper
+        revision and ported the proof to the module system.
   notes: >-
     The author directed the work, has checked the content and takes
     responsibility for it.
@@ -181,8 +184,9 @@ fidelity:
     ramseyBound k (ramseyBound 0 = 2, ramseyBound (k + 1) =
     (k + 1)(ramseyBound k − 1) + 2) is the pigeonhole upper bound for
     R_k(3) and replaces R_k(3) in le_sdeg_blockSums and erL_le;
-    ramseyBound 3 = 17 = R_3(3) and ramseyBound 4 = 66, so the Lean upper
-    bound for L(5) is 65, not 61. In lift_lemma the sequence is given by its
+    ramseyBound 3 = 17 = R_3(3) and ramseyBound 4 = 66. The separate
+    triangleRamsey_four_62 gives the sharper bound used for L(5).
+    In lift_lemma the sequence is given by its
     prefix sums. The paper, Section 7, lists the formal statements.
 
 review:

@@ -95,8 +95,8 @@ def liftSeq (m₁ m₂ M : ℕ) : List ℕ :=
 /-- `L(4) = 16`. ER Conjecture 5.6 states `L(4) = 14`. -/
 theorem erL_four : erL 4 = 16 := sorry
 
-/-- `49 ≤ L(5) ≤ 65`. ER Conjecture 5.6 states `L(5) = 45`. -/
-theorem erL_five_bounds : 49 ≤ erL 5 ∧ erL 5 ≤ 65 := sorry
+/-- `49 ≤ L(5) ≤ 61`. ER Conjecture 5.6 states `L(5) = 45`. -/
+theorem erL_five_bounds : 49 ≤ erL 5 ∧ erL 5 ≤ 61 := sorry
 
 /-- If the nonzero elements of `ℤ_{m₁} × ℤ_{m₂}` are covered by `n − 1` sets
 that are sumfree in the group, then `L(n) ≥ m₁m₂`. The sets need not be

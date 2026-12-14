@@ -18,11 +18,16 @@ with `lake comparator`, the comparator that the Lean toolchain of
 | `ClassicalSchurClaims.` | Statement |
 |---|---|
 | `erL_four` | `erL 4 = 16` |
-| `erL_five_bounds` | `49 ≤ erL 5 ∧ erL 5 ≤ 65` |
+| `erL_five_bounds` | `49 ≤ erL 5 ∧ erL 5 ≤ 61` |
 | `le_erL_of_groupPartition` | a cover of the nonzero elements of `ZMod m₁ × ZMod m₂` by `n − 1` sets that are sumfree in the group gives `m₁ * m₂ ≤ erL n` (n ≥ 3) |
 | `lift_lemma` | the lift `liftSeq m₁ m₂ M`: its length, positive entries, Schur degree of its block sums at most `q`, and prefix sums |
 | `le_sdeg_blockSums` | Theorem 4.1 of Eliahou–Revuelta for sequences of natural numbers, with the pigeonhole bound `ramseyBound k` in place of `R_k(3)` |
 | `erL_le` | `erL (k + 1) ≤ ramseyBound k - 1` (their Proposition 5.3, with the same bound) |
+
+The solution uses the lower half of `ClassicalSchur.erL_five_bounds` and
+the separate `ClassicalSchur.erL_five_le_61`. The latter depends on a
+kernel proof of `TriangleRamsey 4 62`. The two general Ramsey statements
+still use the pigeonhole bound.
 
 The deliberate differences from the definitions of Eliahou and Revuelta are
 listed in the module docstring of `ClassicalChallenge.lean`: the ambient set
