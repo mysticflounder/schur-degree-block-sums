@@ -2,7 +2,7 @@
 title: "The Schur degree of block sums: $L(4)=16$ and $L(5)\\ge 49$"
 title-meta: "The Schur degree of block sums: L(4) = 16 and L(5) ≥ 49"
 author: Adam McKenna
-date: "September 2026. doi:10.5281/zenodo.22987189"
+date: "September 2026, revised December 2026. doi:10.5281/zenodo.22987189"
 abstract: |
   Eliahou and Revuelta defined a number $L(n)$ through the Schur degree of
   the set of block sums of a sequence of positive integers. They proved
@@ -16,8 +16,9 @@ abstract: |
   into $n-1$ sets that are sumfree in the group into the lower bound
   $L(n)\ge m_1m_2$. A partition of $\mathbb{Z}_7\times\mathbb{Z}_7$ gives
   $L(5)\ge 49$. So the conjecture is false for $n=4$ and $n=5$. The two
-  recursive consequences, Conjectures 5.7 and 5.8, remain open. The value $L(4)=16$, the bound
-  $L(5)\ge49$ and the lift are also formalized in Lean 4 with Mathlib.
+  recursive consequences, Conjectures 5.7 and 5.8, remain open. We have
+  formalized $L(4)=16$, both bounds $49\le L(5)\le61$ and the lift in
+  Lean 4 with Mathlib.
 ---
 
 # 1. Introduction
@@ -74,10 +75,10 @@ the known values [ER21, Table 1] ($44\le 4\cdot 14$, $160\le 5\cdot 45$).
 Conjecture 5.8 follows from Conjecture 5.6 at $n=6$, that is, from
 $L(6)=161$, and our results do not decide that case (Section 6).
 
-Theorem 1.1, the bound $L(5)\ge49$, Lemma 4.1 and Corollary 4.2 are also
-formalized in Lean 4 with Mathlib (Section 7). The upper bound
-$L(5)\le61$ uses $R_4(3)\le62$ [FKR04], which is not formalized; the
-formal upper bound is $L(5)\le65$.
+The Lean formalization of Theorems 1.1 and 1.2, Lemma 4.1 and
+Corollary 4.2 includes a proof of the Ramsey bound $R_4(3)\le62$
+of Fettes, Kramer and Radziszowski [FKR04] used for $L(5)\le61$
+(Section 7).
 
 # 2. Definitions and results of Eliahou and Revuelta
 
@@ -299,9 +300,15 @@ of $4\cdot 12^2$ sums.
 | $C_2$ | (0,3) (0,4) (1,0) (1,2) (2,1) (2,6) (3,4) (4,3) (5,1) (5,6) (6,0) (6,5) |
 | $C_3$ | (0,1) (0,6) (2,0) (2,2) (2,5) (3,1) (3,6) (4,1) (4,6) (5,0) (5,2) (5,5) |
 
-Corollary 4.2 with $n=5$ and $m_1=m_2=7$ gives $L(5)\ge49$. The upper
-bound $L(5)\le R_4(3)-1\le 61$ follows from [ER21, Proposition 5.3] and
-$R_4(3)\le 62$ [FKR04, Rad26]. $\square$
+Corollary 4.2 with $n=5$ and $m_1=m_2=7$ gives $L(5)\ge49$.
+For the upper bound we recall the argument of [ER21, Theorem 4.1
+and Corollary 4.2]. Suppose the block sums of a sequence of length 61
+admit a sumfree colouring with four colours. On vertices $0,\ldots,61$,
+give the edge $ij$ with $i<j$ the colour of $a_{i+1}+\cdots+a_j$.
+Since $R_4(3)\le62$ [FKR04, Rad26], some triangle $i<j<k$ is
+monochromatic. The sums on $ij$ and $jk$ add to the sum on $ik$,
+a contradiction. This argument uses no bound on the average, so in
+particular $L(5)\le61$. $\square$
 
 With $M=19$ the sequence of Lemma 4.1 is
 $$A=(1^6,13,1^6,13,1^6,13,1^6,13,1^6,13,1^6,13,1^6),$$
@@ -352,41 +359,53 @@ $R_5(3)$. Our solver searches did not find one; they were not exhaustive.
 
 # 7. Formal verification
 
-The main results of Sections 3 to 5 are formalized in Lean 4 [MU21] with
-Mathlib [mC20] (Lean `v4.35.0-rc3`): Theorem 1.1, the bound $L(5)\ge49$ of
-Theorem 1.2, Lemma 4.1 and Corollary 4.2. The remarks and the computer
-checks are not formalized. The definitions follow [ER21], with sets of natural
-numbers and sequences given as lists of natural numbers; for a subset of
-the positive integers the Schur degree is the same in $\mathbb{N}$ and in
-$\mathbb{Z}$. The formal statements are:
+We use Lean 4 [MU21] (`v4.35.0-rc3`) with Mathlib [mC20]. The definitions
+follow [ER21], with sets of natural numbers and sequences given as lists
+of natural numbers. For a set of positive integers the Schur degree is
+the same in $\mathbb{N}$ and in $\mathbb{Z}$.
 
-- $L(4)=16$;
-- $49\le L(5)\le 65$;
-- Lemma 4.1, with the sequence $A$ given by its prefix sums $x_L$, and
-  Corollary 4.2;
-- [ER21, Theorem 4.1] for sequences of natural numbers, and the upper
-  bound $L(k+1)\le\rho(k)-1$ of [ER21, Proposition 5.3], both with
-  $\rho(k)$ in place of $R_k(3)$, where $\rho(0)=2$ and
-  $\rho(k+1)=(k+1)(\rho(k)-1)+2$.
+The general Ramsey argument uses the pigeonhole bound $R_k(3)\le\rho(k)$,
+where $\rho(0)=2$ and $\rho(k+1)=(k+1)(\rho(k)-1)+2$. Since
+$\rho(3)=17$, this suffices for $L(4)\le16$. For four colours it gives
+$\rho(4)=66$, hence only $L(5)\le65$. To obtain 61 we formalized the
+bound $R_4(3)\le62$ of [FKR04].
 
-The bound $\rho(k)$ is the pigeonhole upper bound for $R_k(3)$, proved in
-the formalization. Since $\rho(3)=17$, the formal proof of $L(4)\le16$
-proves the bound $R_3(3)\le17$ that it needs. Since $\rho(4)=66>62$, the formal
-upper bound for $L(5)$ is 65, not 61. The finite checks (the sumfree and
-covering parts of Lemma 3.2 and of the table of Section 5, and the prefix
-sums of $W$) are done by the Lean kernel with `decide`, without native
-code. The only axioms used are
-`propext`, `Classical.choice` and `Quot.sound`.
+Following [FKR04, Proposition 5.4], we consider two vertices of degree
+16 in the same colour in a hypothetical colouring of $K_{62}$ without a
+monochromatic triangle. Lean proves that the pair can be chosen with
+between 4 and 14 common neighbours in that colour. It enumerates 4,148
+models for the two neighbourhoods and proves that the colouring must
+contain one of them. For each model the kernel checks a refutation tree
+with `decide +kernel`. The proof uses neither the tables of [FKR04] nor
+external SAT or LRAT certificates.
 
-The six main statements are also checked with `lake comparator` [LFRO],
-which is part of Lake in the Lean toolchain. It compares the statements,
-with every definition that they use, against a separate file that imports
-only Mathlib, and it checks the proofs with the Lean kernel and with the
-independent kernels nanoda and con-ron.
+| Result proved in Lean | Theorem in `ClassicalSchur` |
+|---|---|
+| $L(4)=16$ (Theorem 1.1) | `erL_four` |
+| $L(5)\ge49$ (Theorem 1.2) | Lower bound in `erL_five_bounds` |
+| $R_4(3)\le62$ [FKR04] | `triangleRamsey_four_62` |
+| $L(5)\le61$ (Theorem 1.2) | `erL_five_le_61` |
+| Lemma 4.1, with prefix sums $x_L$ | `lift_lemma` |
+| Corollary 4.2 | `le_erL_of_groupPartition` |
+| [ER21, Theorem 4.1] with $\rho(k)$ | `le_sdeg_blockSums` |
+| $L(k+1)\le\rho(k)-1$ [ER21, Proposition 5.3] | `erL_le` |
 
-**Data and code availability.** The Lean source, the comparator
-configuration and programs for the computer checks are in the repository
-<https://github.com/mysticflounder/schur-degree-block-sums>. The programs
+The kernel also checks the prefix sums of $W$ and the sumfree and
+covering conditions in Lemma 3.2 and the table of Section 5. The proofs
+use only `propext`, `Classical.choice` and `Quot.sound`. The additional
+computer searches in Sections 3, 5 and 6 lie outside the formalization.
+
+One of the six statements for `lake comparator` [LFRO] combines the two
+bounds of Theorem 1.2. The Lean build and axiom checks passed for
+$49\le L(5)\le61$. We also replayed the added modules with Lean's
+`leanchecker`. Independent kernel verification covered the earlier
+upper bound of 65 and has yet to be repeated for 61.
+
+**Data and code availability.** The [September release](https://doi.org/10.5281/zenodo.22987688)
+of <https://github.com/mysticflounder/schur-degree-block-sums>
+contains the Lean proofs through $L(5)\le65$, the comparator configuration
+and programs for the computer checks. It predates the December
+formalization of $L(5)\le61$. The programs
 check the witnesses of Theorems 1.1 and 1.2 and the parameters of the
 colouring of Remark 3.4 without a solver, make the exhaustive searches of
 Remark 3.3, and write the SAT formulas of Remark 3.3 and of Section 5. The
@@ -411,13 +430,15 @@ partitions to block sums or to the Schur degree.
 # Acknowledgements and use of AI tools
 
 The sequence $W$, the lift of Section 4, the proofs, the computer checks
-and the Lean formalization were produced with the AI system Claude
+and the original Lean formalization were produced with the AI system Claude
 (Anthropic; model Claude Opus 5.5) under the direction of the author, on
 25 and 26 September 2026. Independent Claude agents audited the proofs and
 the computations with their own code. A GPT model (OpenAI), consulted by
-the author, pointed out that the formal upper bound for $L(5)$ is weaker
-than the bound of Theorem 1.2. The author has checked the content and
-takes responsibility for it.
+the author, pointed out that the original formal upper bound for $L(5)$
+was weaker than the bound of Theorem 1.2. Gemini (Google) and Claude
+assisted with the December formalization of $R_4(3)\le62$. Codex
+(OpenAI) assisted with this revision. The author checked the original
+paper and takes responsibility for its content.
 
 # References
 
@@ -462,7 +483,7 @@ takes responsibility for it.
   Conference on Artificial Intelligence 32(1) (AAAI-18) (2018), 6598–6606.
   doi:10.1609/aaai.v32i1.12209. Preprint arXiv:1711.08076v1 (2017).
 - [Jun23] V. Jungić, Basics of Ramsey Theory, CRC Press, Boca Raton, FL
-  (2023). doi:10.1201/9781003286370.
+  (2023). <https://doi.org/10.1201/9781003286370>.
 - [LFRO] Lean FRO, `lake comparator`, in Lake, Lean 4 toolchain
   v4.35.0-rc3, software. <https://github.com/leanprover/lean4>.
 - [mC20] The mathlib Community, The Lean mathematical library, in:
