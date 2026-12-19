@@ -155,6 +155,10 @@ automation:
         independent audit, which found no mathematical error. On 5 October 2026 a Claude agent
         moved the Lean project to Lean v4.35.0-rc3 and the Lean module
         system, and the comparator check to the toolchain's lake comparator.
+        On 18 December 2026 a Claude agent moved it to Lean v4.37.0 and
+        Mathlib b19a33db, because the con-ron kernel of v4.35.0-rc3 stopped
+        at its reduction limit on `t16CanonByPop_eq`, which the proof of
+        L(5) ≤ 61 uses.
     - method: other
       framework: "GPT (OpenAI)"
       tool_setup: >-

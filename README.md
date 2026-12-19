@@ -67,7 +67,7 @@ The September theorem `ClassicalSchur.erL_five_bounds` still gives the
 pigeonhole upper bound of 65. The [comparator statement](lean/comparator/ClassicalSolution.lean)
 combines its lower bound with `erL_five_le_61` to give 49 ≤ L(5) ≤ 61.
 
-Build (Lean v4.35.0-rc3, Mathlib as pinned in `lean/lake-manifest.json`):
+Build (Lean v4.37.0, Mathlib as pinned in `lean/lake-manifest.json`):
 
 ```bash
 cd lean

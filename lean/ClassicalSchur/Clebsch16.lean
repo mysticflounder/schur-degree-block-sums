@@ -66,10 +66,79 @@ instance (g : Fin 16 → Fin 16 → Fin 3) : DecidablePred (isTCTSet g) :=
 def tctSetCount (g : Fin 16 → Fin 16 → Fin 3) : ℕ :=
   (((univ : Finset (Fin 16)).powersetCard 4).filter (isTCTSet g)).card
 
+/-- The least vertex of `S` as a natural number (`0` for `S = ∅`). -/
+private def firstIdx (S : Finset (Fin 16)) : ℕ :=
+  if h : S.Nonempty then (S.min' h : ℕ) else 0
+
+/-- The number of tricoloured tetrahedra of `g` in `Fin 16` whose least vertex is `i`. -/
+private def tctPart (g : Fin 16 → Fin 16 → Fin 3) (i : ℕ) : ℕ :=
+  ((((univ : Finset (Fin 16)).powersetCard 4).filter (fun S => firstIdx S = i)).filter
+    (isTCTSet g)).card
+
+/-- `tctSetCount` is the sum of the counts by least vertex. -/
+private theorem tctSetCount_eq_sum_parts (g : Fin 16 → Fin 16 → Fin 3) :
+    tctSetCount g = ∑ i ∈ range 16, tctPart g i := by
+  unfold tctSetCount tctPart
+  rw [Finset.card_eq_sum_card_fiberwise (f := firstIdx) (t := range 16) ?_]
+  · exact Finset.sum_congr rfl fun i _ => congrArg Finset.card (Finset.filter_comm _ _ _)
+  · intro S _
+    show firstIdx S ∈ range 16
+    rw [mem_range]
+    unfold firstIdx
+    split_ifs with h
+    · exact (S.min' h).isLt
+    · norm_num
+
+/-- If the counts by least vertex are the entries of `L`, then `tctSetCount g` is their sum.
+Splitting the count keeps each kernel evaluation small. -/
+private theorem tctSetCount_of_parts (g : Fin 16 → Fin 16 → Fin 3) (L : List ℕ)
+    (hL : ∀ i : Fin 16, tctPart g i = L.getD i 0) :
+    tctSetCount g = ∑ i ∈ range 16, L.getD i 0 := by
+  rw [tctSetCount_eq_sum_parts]
+  exact Finset.sum_congr rfl fun i hi => hL ⟨i, mem_range.mp hi⟩
+
+set_option maxHeartbeats 1000000 in
 theorem tctSetCount_clebschU16 : tctSetCount clebschU16 = 20 := by
+  have p0 : tctPart clebschU16 0 = 5 := by decide +kernel
+  have p1 : tctPart clebschU16 1 = 4 := by decide +kernel
+  have p2 : tctPart clebschU16 2 = 3 := by decide +kernel
+  have p3 : tctPart clebschU16 3 = 2 := by decide +kernel
+  have p4 : tctPart clebschU16 4 = 2 := by decide +kernel
+  have p5 : tctPart clebschU16 5 = 2 := by decide +kernel
+  have p6 : tctPart clebschU16 6 = 0 := by decide +kernel
+  have p7 : tctPart clebschU16 7 = 0 := by decide +kernel
+  have p8 : tctPart clebschU16 8 = 1 := by decide +kernel
+  have p9 : tctPart clebschU16 9 = 0 := by decide +kernel
+  have p10 : tctPart clebschU16 10 = 1 := by decide +kernel
+  have p11 : tctPart clebschU16 11 = 0 := by decide +kernel
+  have p12 : tctPart clebschU16 12 = 0 := by decide +kernel
+  have p13 : tctPart clebschU16 13 = 0 := by decide +kernel
+  have p14 : tctPart clebschU16 14 = 0 := by decide +kernel
+  have p15 : tctPart clebschU16 15 = 0 := by decide +kernel
+  refine (tctSetCount_of_parts clebschU16 [5, 4, 3, 2, 2, 2, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0]
+    (fun i => by fin_cases i; exacts [p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15])).trans ?_
   decide +kernel
 
+set_option maxHeartbeats 1000000 in
 theorem tctSetCount_clebschT16 : tctSetCount clebschT16 = 4 := by
+  have p0 : tctPart clebschT16 0 = 1 := by decide +kernel
+  have p1 : tctPart clebschT16 1 = 1 := by decide +kernel
+  have p2 : tctPart clebschT16 2 = 0 := by decide +kernel
+  have p3 : tctPart clebschT16 3 = 1 := by decide +kernel
+  have p4 : tctPart clebschT16 4 = 0 := by decide +kernel
+  have p5 : tctPart clebschT16 5 = 0 := by decide +kernel
+  have p6 : tctPart clebschT16 6 = 0 := by decide +kernel
+  have p7 : tctPart clebschT16 7 = 0 := by decide +kernel
+  have p8 : tctPart clebschT16 8 = 1 := by decide +kernel
+  have p9 : tctPart clebschT16 9 = 0 := by decide +kernel
+  have p10 : tctPart clebschT16 10 = 0 := by decide +kernel
+  have p11 : tctPart clebschT16 11 = 0 := by decide +kernel
+  have p12 : tctPart clebschT16 12 = 0 := by decide +kernel
+  have p13 : tctPart clebschT16 13 = 0 := by decide +kernel
+  have p14 : tctPart clebschT16 14 = 0 := by decide +kernel
+  have p15 : tctPart clebschT16 15 = 0 := by decide +kernel
+  refine (tctSetCount_of_parts clebschT16 [1, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0]
+    (fun i => by fin_cases i; exacts [p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15])).trans ?_
   decide +kernel
 
 /-- Tricoloured tetrahedron count is invariant under vertex and colour permutations. -/
