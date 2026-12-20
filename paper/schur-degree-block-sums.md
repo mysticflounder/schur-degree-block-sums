@@ -359,7 +359,7 @@ $R_5(3)$. Our solver searches did not find one; they were not exhaustive.
 
 # 7. Formal verification
 
-We use Lean 4 [MU21] (`v4.35.0-rc3`) with Mathlib [mC20]. The definitions
+We use Lean 4 [MU21] (`v4.37.0`) with Mathlib [mC20]. The definitions
 follow [ER21], with sets of natural numbers and sequences given as lists
 of natural numbers. For a set of positive integers the Schur degree is
 the same in $\mathbb{N}$ and in $\mathbb{Z}$.
@@ -398,14 +398,18 @@ computer searches in Sections 3, 5 and 6 lie outside the formalization.
 One of the six statements for `lake comparator` [LFRO] combines the two
 bounds of Theorem 1.2. The Lean build and axiom checks passed for
 $49\le L(5)\le61$. We also replayed the added modules with Lean's
-`leanchecker`. Independent kernel verification covered the earlier
-upper bound of 65 and has yet to be repeated for 61.
+`leanchecker`. For the Lean files of version 1.1.0 of the repository,
+`lake comparator` accepted the six statements, $49\le L(5)\le61$ among
+them, with the Lean kernel and the independent kernels nanoda and
+con-ron.
 
-**Data and code availability.** The [September release](https://doi.org/10.5281/zenodo.22987688)
-of <https://github.com/mysticflounder/schur-degree-block-sums>
-contains the Lean proofs through $L(5)\le65$, the comparator configuration
-and programs for the computer checks. It predates the December
-formalization of $L(5)\le61$. The programs
+**Data and code availability.** Version 1.1.0 of
+<https://github.com/mysticflounder/schur-degree-block-sums>
+([doi:10.5281/zenodo.22987189](https://doi.org/10.5281/zenodo.22987189), all versions)
+contains the Lean proofs, including $49\le L(5)\le61$, the comparator
+configuration and programs for the computer checks. The
+[September release](https://doi.org/10.5281/zenodo.22987688) has the Lean
+proofs through $L(5)\le65$. The programs
 check the witnesses of Theorems 1.1 and 1.2 and the parameters of the
 colouring of Remark 3.4 without a solver, make the exhaustive searches of
 Remark 3.3, and write the SAT formulas of Remark 3.3 and of Section 5. The
@@ -485,7 +489,7 @@ paper and takes responsibility for its content.
 - [Jun23] V. Jungić, Basics of Ramsey Theory, CRC Press, Boca Raton, FL
   (2023). <https://doi.org/10.1201/9781003286370>.
 - [LFRO] Lean FRO, `lake comparator`, in Lake, Lean 4 toolchain
-  v4.35.0-rc3, software. <https://github.com/leanprover/lean4>.
+  v4.37.0, software. <https://github.com/leanprover/lean4>.
 - [mC20] The mathlib Community, The Lean mathematical library, in:
   Proceedings of the 9th ACM SIGPLAN International Conference on Certified
   Programs and Proofs (CPP 2020), ACM (2020), 367–381.
